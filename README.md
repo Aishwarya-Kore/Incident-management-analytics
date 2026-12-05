@@ -8,7 +8,7 @@ The objective of this project is to help an IT operations team monitor incident 
 
 The analysis focuses on:
 
-- Incident volume and trends
+- Incident volume over time
 - Priority-wise incident distribution
 - SLA performance, including SLA misses by priority
 - Resolution time
@@ -48,6 +48,8 @@ To fix this, all KPIs use an **incident-level table (one row per incident)**:
 
 ## 🐍 Python Analysis
 
+Script: [`incident_python_corrected.py`](./incident_python_corrected.py)
+
 Python and Pandas were used for:
 
 - Dataset inspection and data quality checks
@@ -60,6 +62,8 @@ Python and Pandas were used for:
 
 ## 🗄️ SQL Analysis
 
+Script: [`incident_level_corrected.sql`](./incident_level_corrected.sql)
+
 - An `incident_level` view built with `DISTINCT ON` (latest event per incident) and a CTE (lifecycle measures)
 - Validation: one row per incident, category totals reconcile to 24,918, date range, data quality counts
 - Incident volume by priority
@@ -68,7 +72,7 @@ Python and Pandas were used for:
 - Category concentration with share and cumulative share (window functions)
 - Assignment-group workload
 - Reassignment bands and reopened incidents
-- Monthly incident trend
+- Monthly incident volume
 
 ## 📊 Excel Analysis
 
@@ -76,7 +80,7 @@ Excel was used for PivotTable-based analysis including:
 
 - Incident volume by priority
 - SLA performance
-- Monthly incident trends
+- Monthly incident volume
 - Incident volume by category
 - Assignment-group workload
 - Average resolution time by priority
@@ -123,7 +127,7 @@ The analysis can support further investigation into operational bottlenecks and 
 ## Key findings
 
 - **63.42% SLA compliance**: 9,115 of 24,918 incidents missed SLA.
-- **Critical and High incidents almost always miss SLA**: 98.2% (265 of 270) and 99.5% (406 of 408), compared with 35.5% for Moderate and 15.9% for Low.
+- **Critical and High incidents almost always miss SLA**: 98.1% (265 of 270) and 99.5% (406 of 408), compared with 35.5% for Moderate and 15.9% for Low.
 - **Critical incidents take the longest to resolve by median** (80.2 hours vs 21.6 for Moderate), so priority is not translating into faster resolution.
 - **Median resolution is 22.1 hours vs a 178.2-hour average** (23,362 resolved incidents): a small number of very long tickets skews the average.
 - **275 incidents (1.1%) were reopened.**
@@ -140,14 +144,14 @@ The analysis can support further investigation into operational bottlenecks and 
 | Reopened | Maximum `reopen_count` across the incident's events is above 0 |
 | Reassignment band | Based on the maximum reassignment count: 0, 1-2, 3-5, 6+ |
 
-\
+
 ## 👩‍💻 Skills Demonstrated
 
 **Data Analysis:** Python, Pandas, SQL, Excel, Power BI
 
 **Database:** PostgreSQL
 
-**Analytics:** Data Cleaning, Data Validation, Data Grain, KPI Development, Exploratory Data Analysis, Aggregation, Trend Analysis
+**Analytics:** Data Cleaning, Data Validation, Data Grain, KPI Development, Exploratory Data Analysis, Aggregation, Time-Period Analysis
 
 **Power BI:** DAX, KPI Cards, Filters, Slicers, Charts, Interactive Dashboard
 
